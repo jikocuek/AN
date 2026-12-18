@@ -41,8 +41,11 @@ sandbox OS, input multimodal, dan hooks kustom. Terminal bukan shell Linux: tida
 APK berisi web app tanpa kode native, jadi jalan di semua arsitektur CPU (arm64, armv7, x86). Minimum Android 5.1 (API 22),
 batas bawaan Capacitor 6. Kode dikompilasi untuk WebView Chrome 61 ke atas; di Android lama, perbarui "Android System WebView" lewat Play Store.
 
-### Error "Ada masalah saat mengurai paket"
-Biasanya APK dibuka langsung dari dalam ZIP (misalnya lewat ZArchiver). Ekstrak ZIP dulu, lalu pasang file `.apk` hasil ekstrak.
+### Error "Ada masalah saat mengurai paket" / "Kesalahan Data"
+Penyebab paling umum: file unduhan **terpotong/rusak** (ukuran lebih kecil dari aslinya), atau APK dibuka dari dalam ZIP.
+1. Unduh `orbit-code-universal.apk` dari **Releases** (jangan dari artifact ZIP), sebaiknya lewat Wi-Fi.
+2. Cek ukuran file di HP sama dengan ukuran di ringkasan run Actions (sekitar 3,9 MB). Kalau lebih kecil, unduh ulang.
+3. Pasang langsung dengan penginstal bawaan; jangan lewat ZArchiver.
 
 ## Jalankan lokal
 ```

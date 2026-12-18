@@ -33,9 +33,16 @@ sandbox OS, input multimodal, dan hooks kustom. Terminal bukan shell Linux: tida
 ## Build APK lewat GitHub
 1. Upload seluruh isi folder ini ke repo GitHub (branch `main`).
 2. Buka tab **Actions**: workflow **Build APK** berjalan otomatis (atau *Run workflow* manual).
-3. Unduh artifact **orbit-code-debug-apk** (`app-debug.apk`) dari halaman run.
-4. Opsional: tag `v1.0.0` agar APK dilampirkan ke GitHub Release.
-5. Pasang APK di HP (izinkan "instal dari sumber tidak dikenal").
+3. Unduh APK mentah dari **Releases** (tag `latest`): file `orbit-code-universal.apk`. Cara ini paling mudah.
+   Alternatif: artifact **orbit-code-apk** di halaman run, tapi itu berupa ZIP, jadi **ekstrak dulu** sebelum dipasang.
+4. Pasang APK di HP (izinkan "instal dari sumber tidak dikenal").
+
+### Kompatibilitas
+APK berisi web app tanpa kode native, jadi jalan di semua arsitektur CPU (arm64, armv7, x86). Minimum Android 5.1 (API 22),
+batas bawaan Capacitor 6. Kode dikompilasi untuk WebView Chrome 61 ke atas; di Android lama, perbarui "Android System WebView" lewat Play Store.
+
+### Error "Ada masalah saat mengurai paket"
+Biasanya APK dibuka langsung dari dalam ZIP (misalnya lewat ZArchiver). Ekstrak ZIP dulu, lalu pasang file `.apk` hasil ekstrak.
 
 ## Jalankan lokal
 ```

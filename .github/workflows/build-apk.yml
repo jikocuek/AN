@@ -36,20 +36,38 @@ jobs:
       - name: Sync web assets
         run: npx cap sync android
 
+      - name: Show SDK levels
+        run: grep -E "minSdkVersion|compileSdkVersion|targetSdkVersion" android/variables.gradle
+
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Verify APK is universal and signed
+        run: |
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "== Info paket =="
+          "$BT/aapt2" dump badging "$APK" | grep -E "^package|sdkVersion|targetSdkVersion|native-code" || true
+          echo "== Isi lib/ (kosong = tanpa kode native = jalan di semua arsitektur CPU) =="
+          unzip -l "$APK" | grep " lib/" || echo "tidak ada lib/ native: universal"
+          echo "== Tanda tangan =="
+          "$BT/apksigner" verify --verbose "$APK"
+          cp "$APK" orbit-code-universal.apk
+          ls -la orbit-code-universal.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: orbit-code-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: orbit-code-apk
+          path: orbit-code-universal.apk
 
-      - name: Attach APK to GitHub Release (tags only)
-        if: startsWith(github.ref, 'refs/tags/')
+      # APK mentah (bukan ZIP) bisa diunduh langsung dari halaman Releases.
+      - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'Latest build' }}
+          files: orbit-code-universal.apk

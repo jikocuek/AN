@@ -56,3 +56,8 @@ npm run build && npx cap add android && npx cap sync android
 
 ## Pakai
 Buka **Setelan**, isi API key Gemini (aistudio.google.com), tekan **Uji koneksi** dan **Muat daftar model**, lalu buat agen di tab **Agen**.
+
+### Error "Aplikasi tidak diinstal karena paket tampaknya tidak valid"
+APK-nya sudah utuh, tapi ditolak penginstal. Build sekarang memakai kunci tanda tangan tetap (`keystore/orbit.jks`, v1+v2+v3)
+dan memeriksa zipalign serta `resources.arsc`. Jika sebelumnya sudah ada "Orbit Code" terpasang dari build lain,
+**copot dulu** karena tanda tangannya beda, lalu pasang yang baru. Build berikutnya bisa saling menimpa tanpa mencopot.

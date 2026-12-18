@@ -39,6 +39,33 @@ jobs:
       - name: Show SDK levels
         run: grep -E "minSdkVersion|compileSdkVersion|targetSdkVersion" android/variables.gradle
 
+      # Tanda tangan tetap. Tanpa ini, tiap run GitHub membuat kunci debug BARU,
+      # sehingga APK bisa ditolak HP ("paket tampaknya tidak valid") dan tidak bisa
+      # menimpa versi lama yang sudah terpasang.
+      - name: Use fixed signing key
+        run: |
+          cp -r keystore android/keystore
+          cat >> android/app/build.gradle <<'EOF'
+          android {
+              signingConfigs {
+                  orbit {
+                      storeFile file('../keystore/orbit.jks')
+                      storePassword 'orbitcode123'
+                      keyAlias 'orbit'
+                      keyPassword 'orbitcode123'
+                      enableV1Signing true
+                      enableV2Signing true
+                      enableV3Signing true
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.orbit
+                  }
+              }
+          }
+          EOF
+
       - name: Build debug APK
         working-directory: android
         run: |
@@ -54,7 +81,13 @@ jobs:
           echo "== Isi lib/ (kosong = tanpa kode native = jalan di semua arsitektur CPU) =="
           unzip -l "$APK" | grep " lib/" || echo "tidak ada lib/ native: universal"
           echo "== Tanda tangan =="
-          "$BT/apksigner" verify --verbose "$APK"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          echo "== Zipalign ==" 
+          "$BT/zipalign" -c -P 4 4 "$APK" && echo "zipalign OK"
+          echo "== resources.arsc harus tersimpan tanpa kompresi ==" 
+          unzip -v "$APK" | grep resources.arsc
+          echo "== Manifest ==" 
+          "$BT/aapt2" dump badging "$APK" | grep -E "uses-permission|application-label:|launchable" || true
           cp "$APK" orbit-code-universal.apk
           ls -la orbit-code-universal.apk
 

@@ -28,6 +28,11 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("fallback", true)
         set(v) { sp.edit().putBoolean("fallback", v).apply() }
 
+    /** Matikan "berpikir panjang" pada model flash supaya jawaban mulai lebih cepat. */
+    var fast: Boolean
+        get() = sp.getBoolean("fast", true)
+        set(v) { sp.edit().putBoolean("fast", v).apply() }
+
     var systemInstructions: String
         get() = sp.getString("systemInstructions", "") ?: ""
         set(v) { sp.edit().putString("systemInstructions", v).apply() }

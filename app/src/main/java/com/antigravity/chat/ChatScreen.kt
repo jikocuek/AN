@@ -4,8 +4,6 @@ import android.animation.ArgbEvaluator
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.graphics.Color
-import android.graphics.LinearGradient
-import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
@@ -85,10 +83,7 @@ class ChatScreen(private val act: MainActivity) : LinearLayout(act) {
     // ------------------------------------------------------------ pembangunan UI
 
     private fun gradientText(tv: TextView) {
-        val w = tv.paint.measureText(tv.text.toString())
-        tv.paint.shader = LinearGradient(
-            0f, 0f, w, 0f, intArrayOf(C.blue, C.violet, C.pink), null, Shader.TileMode.CLAMP
-        )
+        tv.setTextColor(C.text)
     }
 
     private fun iconButton(kind: Int, onClick: () -> Unit): FrameLayout {
@@ -206,7 +201,7 @@ class ChatScreen(private val act: MainActivity) : LinearLayout(act) {
         emptyViews.add(t)
 
         val s = TextView(act)
-        s.text = "Tanya apa saja. Aku siap membantu."
+        s.text = "Tanya apa saja."
         s.textSize = 15f
         s.setTextColor(C.dim)
         s.gravity = Gravity.CENTER
@@ -495,6 +490,7 @@ class ChatScreen(private val act: MainActivity) : LinearLayout(act) {
         val models = act.prefs.modelChain()
         val system = systemPrompt()
         val contents = Gemini.contents(messages)
+        val fast = act.prefs.fast
         val c = ChatCall()
         call = c
 
@@ -517,7 +513,7 @@ class ChatScreen(private val act: MainActivity) : LinearLayout(act) {
                     override fun onModel(m: String) {
                         ui.post { if (id == runId) usedModel = m }
                     }
-                })
+                }, fast)
                 ui.post { if (id == runId) done(bubble, c.cancelled, null) }
             } catch (e: Exception) {
                 ui.post { if (id == runId) done(bubble, c.cancelled, e) }

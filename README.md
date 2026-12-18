@@ -4,7 +4,7 @@ Aplikasi **chat AI saja**, ditulis murni Kotlin + Android SDK (tanpa WebView, ta
 Memakai Gemini lewat streaming (SSE), jadi jawaban tampil **real-time** kata demi kata.
 
 ## Fitur
-- Tampilan AMOLED (hitam murni), animasi halus: pesan masuk, titik mengetik, logo berputar saat berpikir,
+- Tampilan AMOLED (hitam murni, datar, satu aksen biru), animasi halus: pesan masuk, titik mengetik, logo berputar saat berpikir,
   tombol kirim/stop, bottom sheet setelan yang bisa digeser.
 - Logo Antigravity (desain orisinal) di ikon aplikasi, header, dan avatar jawaban.
 - Markdown: judul, tebal, miring, daftar, kutipan, `kode`, dan blok kode dengan tombol Salin.

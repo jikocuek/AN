@@ -37,7 +37,7 @@ object Gemini {
     private const val BASE = "https://generativelanguage.googleapis.com/v1beta/"
 
     /** Percobaan ulang per model: model utama lebih sabar, model cadangan cukup 2x. */
-    private const val TRIES_PRIMARY = 5
+    private const val TRIES_PRIMARY = 3
     private const val TRIES_FALLBACK = 2
 
     interface Listener {
@@ -83,12 +83,19 @@ object Gemini {
      */
     fun stream(
         key: String, models: List<String>, system: String, contents: JSONArray,
-        call: ChatCall, listener: Listener
+        call: ChatCall, listener: Listener, fast: Boolean = false
     ) {
         val body = JSONObject()
         body.put("systemInstruction", JSONObject().put("parts", JSONArray().put(JSONObject().put("text", system))))
         body.put("contents", contents)
-        val payload = body.toString()
+        val plain = body.toString()
+        val quick = JSONObject(plain)
+        quick.put(
+            "generationConfig",
+            JSONObject().put("thinkingConfig", JSONObject().put("thinkingBudget", 0))
+        )
+        val quickPayload = quick.toString()
+        var thinkingRejected = false
 
         var received = false
         var lastError: Exception? = null
@@ -100,7 +107,8 @@ object Gemini {
             while (true) {
                 if (call.cancelled) return
                 try {
-                    attempt(key, model, payload, call) { t ->
+                    val useQuick = fast && !thinkingRejected && model.contains("flash")
+                    attempt(key, model, if (useQuick) quickPayload else plain, call) { t ->
                         received = true
                         listener.onText(t)
                     }
@@ -108,6 +116,12 @@ object Gemini {
                 } catch (e: Exception) {
                     if (call.cancelled) return
                     // Sudah ada teks yang tampil: jangan diulang (hasil bisa dobel).
+                    if (e is ApiError && e.code == 400 && fast && !thinkingRejected &&
+                        (e.message ?: "").contains("thinking", true)
+                    ) {
+                        thinkingRejected = true
+                        continue
+                    }
                     if (received || !retryable(e)) throw e
                     lastError = e
                     tries++
@@ -137,8 +151,8 @@ object Gemini {
     }
 
     private fun backoff(tries: Int, e: Exception): Long {
-        val exp = 1500L shl (tries - 1).coerceAtMost(4)
-        var ms = exp + Random.nextLong(0, 700)
+        val exp = 700L shl (tries - 1).coerceAtMost(4)
+        var ms = exp + Random.nextLong(0, 300)
         if (e is ApiError && e.retryAfterMs > 0) ms = maxOf(ms, e.retryAfterMs)
         return ms.coerceAtMost(20000L)
     }
@@ -172,8 +186,8 @@ object Gemini {
         call.conn = c
         try {
             c.requestMethod = "POST"
-            c.connectTimeout = 20000
-            c.readTimeout = 90000
+            c.connectTimeout = 10000
+            c.readTimeout = 60000
             c.doOutput = true
             c.setRequestProperty("x-goog-api-key", key)
             c.setRequestProperty("Content-Type", "application/json; charset=utf-8")
@@ -265,7 +279,7 @@ object Gemini {
 
     // ------------------------------------------------------------ uji koneksi & daftar model
 
-    fun ping(key: String, models: List<String>): String {
+    fun ping(key: String, models: List<String>, fast: Boolean = false): String {
         val sb = StringBuilder()
         var used = models.firstOrNull() ?: ""
         val contents = JSONArray().put(
@@ -280,7 +294,7 @@ object Gemini {
             override fun onModel(m: String) {
                 used = m
             }
-        })
+        }, fast)
         val t = sb.toString().trim()
         return "Terhubung ke $used. Balasan: " + (if (t.isEmpty()) "(kosong)" else t.take(60))
     }

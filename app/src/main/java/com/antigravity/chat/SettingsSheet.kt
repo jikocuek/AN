@@ -35,6 +35,7 @@ class SettingsSheet(private val act: MainActivity, private val onClosed: () -> U
     private val model = edit("gemini-flash-latest", true)
     private val persona = edit("Opsional: gaya jawab, peran, bahasa…", false)
     private val fallback = Switch(act)
+    private val fastSw = Switch(act)
     private val result = TextView(act)
     private val chipViews = ArrayList<TextView>()
 
@@ -207,6 +208,28 @@ class SettingsSheet(private val act: MainActivity, private val onClosed: () -> U
         fbRow.addView(fallback, lp(WRAP, WRAP))
         col.addView(fbRow, lp(MATCH, WRAP, 0f, 0, d(6), 0, d(16)))
 
+        val fRow = LinearLayout(act)
+        fRow.orientation = LinearLayout.HORIZONTAL
+        fRow.gravity = Gravity.CENTER_VERTICAL
+        fRow.background = act.shape(C.surface, 14f, C.line)
+        fRow.setPadding(d(14), d(12), d(10), d(12))
+        val fCol = LinearLayout(act)
+        fCol.orientation = LinearLayout.VERTICAL
+        val fT = TextView(act)
+        fT.text = "Mode cepat"
+        fT.textSize = 14.5f
+        fT.setTextColor(C.text)
+        val fS = TextView(act)
+        fS.text = "Jawaban mulai lebih cepat (tanpa berpikir panjang). Matikan untuk soal sulit."
+        fS.textSize = 12f
+        fS.setTextColor(C.dim)
+        fCol.addView(fT)
+        fCol.addView(fS, lp(MATCH, WRAP, 0f, 0, d(2), 0, 0))
+        fastSw.isChecked = act.prefs.fast
+        fRow.addView(fCol, lp(0, WRAP, 1f, 0, 0, d(10), 0))
+        fRow.addView(fastSw, lp(WRAP, WRAP))
+        col.addView(fRow, lp(MATCH, WRAP, 0f, 0, 0, 0, d(16)))
+
         col.addView(label("Instruksi tambahan"))
         col.addView(persona, lp(MATCH, WRAP, 0f, 0, d(6), 0, d(20)))
 
@@ -214,7 +237,7 @@ class SettingsSheet(private val act: MainActivity, private val onClosed: () -> U
         col.addView(done, lp(MATCH, WRAP))
 
         val ver = TextView(act)
-        ver.text = "Antigravity 3.0 · chat AI real-time"
+        ver.text = "Antigravity 3.1"
         ver.textSize = 11f
         ver.setTextColor(C.faint)
         ver.gravity = Gravity.CENTER
@@ -291,6 +314,7 @@ class SettingsSheet(private val act: MainActivity, private val onClosed: () -> U
         val m = model.text.toString().trim().removePrefix("models/")
         act.prefs.model = if (m.isEmpty()) Prefs.DEFAULT_MODEL else m
         act.prefs.fallback = fallback.isChecked
+        act.prefs.fast = fastSw.isChecked
         act.prefs.systemInstructions = persona.text.toString()
     }
 
@@ -326,7 +350,7 @@ class SettingsSheet(private val act: MainActivity, private val onClosed: () -> U
             var msg: String
             var ok = true
             try {
-                msg = Gemini.ping(k, chain)
+                msg = Gemini.ping(k, chain, act.prefs.fast)
             } catch (e: Exception) {
                 msg = "Gagal: " + Gemini.friendly(e)
                 ok = false

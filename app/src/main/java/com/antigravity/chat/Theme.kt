@@ -16,24 +16,24 @@ import android.widget.LinearLayout
 const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 
-/** Palet AMOLED: latar hitam murni, aksen biru-ungu-pink. */
+/** Palet AMOLED: latar hitam murni, aksen biru tunggal. */
 object C {
     val bg: Int = Color.parseColor("#000000")
-    val surface: Int = Color.parseColor("#0E0E12")
-    val surface2: Int = Color.parseColor("#17171D")
-    val line: Int = Color.parseColor("#1F1F28")
-    val text: Int = Color.parseColor("#ECECF2")
-    val dim: Int = Color.parseColor("#8B8B99")
-    val faint: Int = Color.parseColor("#5C5C68")
-    val blue: Int = Color.parseColor("#5B8CFF")
-    val violet: Int = Color.parseColor("#9A6BFF")
-    val pink: Int = Color.parseColor("#FF6BB5")
-    val green: Int = Color.parseColor("#4ADE9A")
-    val red: Int = Color.parseColor("#FF6B81")
-    val userA: Int = Color.parseColor("#3347E0")
-    val userB: Int = Color.parseColor("#7C3AED")
-    val codeFg: Int = Color.parseColor("#D6D9F5")
-    val codeBg: Int = Color.parseColor("#14141B")
+    val surface: Int = Color.parseColor("#0F0F10")
+    val surface2: Int = Color.parseColor("#1A1A1C")
+    val line: Int = Color.parseColor("#27272A")
+    val text: Int = Color.parseColor("#E8EAED")
+    val dim: Int = Color.parseColor("#9AA0A6")
+    val faint: Int = Color.parseColor("#5F6368")
+    val blue: Int = Color.parseColor("#4C8DF6")
+    val violet: Int = blue
+    val pink: Int = blue
+    val green: Int = Color.parseColor("#34A853")
+    val red: Int = Color.parseColor("#F28B82")
+    val userA: Int = Color.parseColor("#202124")
+    val userB: Int = Color.parseColor("#202124")
+    val codeFg: Int = Color.parseColor("#E8EAED")
+    val codeBg: Int = Color.parseColor("#0F0F10")
 }
 
 fun Context.dp(v: Int): Int = (v * resources.displayMetrics.density + 0.5f).toInt()

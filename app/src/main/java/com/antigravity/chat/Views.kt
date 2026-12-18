@@ -87,15 +87,15 @@ class LogoView(ctx: Context, autoStart: Boolean = false) : View(ctx) {
         val s = min(w, h).toFloat()
         val cx = w / 2f
         val cy = h / 2f + s * 0.06f
-        sweep = SweepGradient(cx, cy, intArrayOf(C.blue, C.violet, C.pink, C.violet, C.blue), null)
+        sweep = SweepGradient(cx, cy, intArrayOf(C.blue, C.blue), null)
         val orbR = s * 0.17f
         orb.shader = RadialGradient(
             -orbR * 0.3f, -orbR * 0.3f, orbR * 1.25f,
-            intArrayOf(Color.WHITE, Color.parseColor("#FFC9E6")), null, Shader.TileMode.CLAMP
+            intArrayOf(Color.WHITE, Color.parseColor("#DCE8FF")), null, Shader.TileMode.CLAMP
         )
         glow.shader = RadialGradient(
             0f, 0f, orbR * 2.8f,
-            intArrayOf(Color.argb(150, 255, 107, 181), Color.argb(0, 255, 107, 181)), null, Shader.TileMode.CLAMP
+            intArrayOf(Color.argb(0, 0, 0, 0), Color.argb(0, 0, 0, 0)), null, Shader.TileMode.CLAMP
         )
     }
 
@@ -135,7 +135,7 @@ class TypingDots(ctx: Context) : View(ctx) {
     private var t = 0f
     private var anim: ValueAnimator? = null
     private var last = 0L
-    private val colors = intArrayOf(C.blue, C.violet, C.pink)
+    private val colors = intArrayOf(C.dim, C.dim, C.dim)
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()

@@ -4,20 +4,20 @@ plugins {
 }
 
 android {
-    namespace = "com.orbit.code"
+    namespace = "com.antigravity.chat"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.orbit.code"
+        applicationId = "com.antigravity.chat"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
     }
 
     // Kunci tetap: semua build punya tanda tangan sama (bisa saling menimpa).
     signingConfigs {
-        create("orbit") {
+        create("antigravity") {
             storeFile = rootProject.file("keystore/orbit.jks")
             storePassword = "orbitcode123"
             keyAlias = "orbit"
@@ -30,11 +30,11 @@ android {
 
     buildTypes {
         getByName("debug") {
-            signingConfig = signingConfigs.getByName("orbit")
+            signingConfig = signingConfigs.getByName("antigravity")
         }
         getByName("release") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("orbit")
+            signingConfig = signingConfigs.getByName("antigravity")
         }
     }
 

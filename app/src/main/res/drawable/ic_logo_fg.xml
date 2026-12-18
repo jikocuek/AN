@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- cahaya bola -->
+    <path android:pathData="M54,29m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="29"
+                android:gradientRadius="13">
+                <item android:offset="0" android:color="#99FF6BB5" />
+                <item android:offset="1" android:color="#00FF6BB5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- cincin terbuka -->
+    <path
+        android:pathData="M68.14,41.15A22,22 0 1,1 39.86,41.15"
+        android:strokeWidth="7"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="32"
+                android:startY="80"
+                android:endX="78"
+                android:endY="34">
+                <item android:offset="0" android:color="#5B8CFF" />
+                <item android:offset="0.55" android:color="#9A6BFF" />
+                <item android:offset="1" android:color="#FF6BB5" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- bola melayang -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,29m-5.2,0a5.2,5.2 0,1 1,10.4 0a5.2,5.2 0,1 1,-10.4 0" />
+</vector>

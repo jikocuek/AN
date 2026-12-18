@@ -40,19 +40,19 @@ jobs:
           echo "== resources.arsc harus tanpa kompresi =="
           unzip -v "$APK" | grep resources.arsc
           unzip -tq "$APK"
-          cp "$APK" orbit-code.apk
-          SIZE=$(stat -c%s orbit-code.apk)
-          sha256sum orbit-code.apk | tee orbit-code.apk.sha256
-          echo "### orbit-code.apk: $SIZE byte" >> "$GITHUB_STEP_SUMMARY"
+          cp "$APK" antigravity.apk
+          SIZE=$(stat -c%s antigravity.apk)
+          sha256sum antigravity.apk | tee antigravity.apk.sha256
+          echo "### antigravity.apk: $SIZE byte" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat orbit-code.apk.sha256 >> "$GITHUB_STEP_SUMMARY"
+          cat antigravity.apk.sha256 >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: orbit-code-apk
-          path: orbit-code.apk
+          name: antigravity.apk
+          path: antigravity.apk
           compression-level: 0
 
       # APK mentah (bukan ZIP): unduh dari halaman Releases.
@@ -62,5 +62,5 @@ jobs:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
           name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'Latest build' }}
           files: |
-            orbit-code.apk
-            orbit-code.apk.sha256
+            antigravity.apk
+            antigravity.apk.sha256

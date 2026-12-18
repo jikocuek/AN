@@ -1,1 +1,48 @@
-# AN
+# Orbit Code
+
+IDE agen AI untuk Android: editor kode, Agent Manager, explorer file, terminal mini, dan agen coding berbasis Gemini.
+Dibuat dengan Capacitor + React + CodeMirror 6. Arsitektur agennya mengikuti konsep **Google Antigravity SDK (Python)**
+yang diport ke JavaScript. Ini proyek orisinal, bukan produk Google dan tidak berafiliasi dengan Google.
+
+## Kenapa bukan SDK Python langsung?
+SDK Python memakai binary runtime desktop (`localharness`) yang tidak ada di repo dan tidak tersedia untuk Android.
+Jadi konsepnya diport, lalu aplikasi memanggil Gemini API langsung.
+
+## Fitur (dan padanannya di SDK)
+| Fitur | Keterangan |
+|---|---|
+| Tool bawaan | `list_directory`, `search_directory`, `find_file`, `view_file`, `create_file`, `edit_file`, `run_command`, `ask_question`, `invoke_subagent`, `search_web`, `read_url_content`, `finish` (+ `update_plan`) |
+| Policy izin | Allow / Ask / Deny per tool, prioritas spesifik > global seperti SDK. Bawaan: `run_command` selalu tanya. Kartu persetujuan muncul di chat. |
+| Perilaku agen | Interaktif (boleh `ask_question`) atau Otonom |
+| `/plan` | Agen menyusun rencana, Anda setujui atau revisi. Tool tulis diblokir sampai disetujui. |
+| Subagen | `invoke_subagent` dengan `self`, `researcher`, `code_reviewer`, atau buatan sendiri (JSON di Setelan). Ada batas kedalaman. |
+| Budget | Batas panggilan model, panggilan tool, total token. Berhenti dengan alasan seperti `MAX_MODEL_CALLS_EXCEEDED`. |
+| Usage | Token dan jumlah panggilan tampil per agen |
+| Kompaksi | Riwayat panjang diringkas otomatis di atas ambang token, atau manual lewat `/compact` |
+| Skills | Letakkan `.skills/nama/SKILL.md` di workspace (ada contoh `code-review`) |
+| Persona | Instruksi sistem tambahan di Setelan |
+| Agent Manager | Banyak agen berjalan paralel dengan status, rencana, dan tombol berhenti |
+| Editor | CodeMirror: JS/TS/HTML/CSS/JSON/Markdown/Python, tab banyak file, sinkron saat agen mengedit |
+| Terminal mini | `ls cat cd tree mkdir touch rm mv cp echo grep node preview` |
+| Pratinjau | HTML (CSS/JS lokal digabung) dan jalankan JS dari editor |
+
+## Belum diport dari SDK
+`run_workflow`, triggers/`schedule`, MCP server, `generate_image`, model lokal (LiteRT/OpenAI-compatible), Vertex AI,
+sandbox OS, input multimodal, dan hooks kustom. Terminal bukan shell Linux: tidak ada npm, pip, atau git.
+
+## Build APK lewat GitHub
+1. Upload seluruh isi folder ini ke repo GitHub (branch `main`).
+2. Buka tab **Actions**: workflow **Build APK** berjalan otomatis (atau *Run workflow* manual).
+3. Unduh artifact **orbit-code-debug-apk** (`app-debug.apk`) dari halaman run.
+4. Opsional: tag `v1.0.0` agar APK dilampirkan ke GitHub Release.
+5. Pasang APK di HP (izinkan "instal dari sumber tidak dikenal").
+
+## Jalankan lokal
+```
+npm install
+npm run dev
+npm run build && npx cap add android && npx cap sync android
+```
+
+## Pakai
+Buka **Setelan**, isi API key Gemini (aistudio.google.com), tekan **Uji koneksi** dan **Muat daftar model**, lalu buat agen di tab **Agen**.

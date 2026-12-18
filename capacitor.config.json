@@ -1,0 +1,9 @@
+{
+  "appId": "com.orbit.code",
+  "appName": "Orbit Code",
+  "webDir": "dist",
+  "backgroundColor": "#0b0e14",
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
+}
